@@ -701,7 +701,7 @@ function runCertChainProbe(ip: string, hostname: string, timeoutMs = 5500): Prom
       }
     });
 
-    socket.on("error", (err) => {
+    socket.on("error", (err: Error) => {
       done(err);
     });
   });
