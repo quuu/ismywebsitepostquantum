@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { PRODUCT_KEYWORDS } from "@/lib/site-content";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   title: "Is my website post-quantum?",
   description:
     "Test any website for hybrid post-quantum TLS key exchange (ML-KEM) and inspect its certificate chain.",
+  keywords: PRODUCT_KEYWORDS,
   openGraph: {
     url: "https://ismywebsitepostquantum.vercel.app",
     siteName: "Is my website post-quantum?",

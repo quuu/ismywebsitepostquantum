@@ -4,6 +4,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { Check, Copy, Loader2 } from "lucide-react";
 import type { PillarStatus, SiteScoreReport } from "@/lib/scoring";
 import { ProviderMark } from "@/components/provider-logo";
+import { SiteFooter } from "@/components/site-footer";
 
 const PRESET_DOMAINS = [
   "vercel.com",
@@ -144,7 +145,14 @@ function dotColor(status: "pass" | "info" | "warn" | "fail") {
   }
 }
 
-export function Scanner({ initialDomain }: { initialDomain?: string }) {
+export function Scanner({
+  initialDomain,
+  children,
+}: {
+  initialDomain?: string;
+  /** Server-rendered content shown until a scan starts (keeps the homepage readable without JS). */
+  children?: React.ReactNode;
+}) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<SiteScoreReport | null>(null);
@@ -438,6 +446,9 @@ export function Scanner({ initialDomain }: { initialDomain?: string }) {
 
       {/* Main Content Slot (flex-1 keeps footer anchored consistently without jumping) */}
       <div className="w-full flex-1">
+        {/* Idle state */}
+        {!report && !loading && !error && children}
+
         {/* Error */}
         {error && (
           <div className="mx-auto mt-10 w-full max-w-xl border-t border-[#e5e5e5] pt-6 text-center">
@@ -751,41 +762,7 @@ export function Scanner({ initialDomain }: { initialDomain?: string }) {
       )}
       </div>
 
-      {/* Minimal Footer */}
-      <footer className="mt-16 border-t border-[#eaeaea] pt-8 text-center">
-        <p className="mx-auto max-w-xl text-[13px] leading-[1.6] text-[#666666]">
-          Scores combine traffic encryption (60 pts) and X.509 certificate chain readiness (40 pts)
-          based on observable network checks (
-          <a
-            href="https://github.com/rauchg/ismywebsitepostquantum#scoring-algorithm-100-points"
-            target="_blank"
-            rel="noreferrer"
-            className="text-[#333333] underline underline-offset-2 transition hover:text-[#171717]"
-          >
-            scoring table
-          </a>
-          ). This check is open source and derived from the best available information. MIT
-          licensed and contributions welcome on{" "}
-          <a
-            href="https://github.com/rauchg/ismywebsitepostquantum"
-            target="_blank"
-            rel="noreferrer"
-            className="text-[#333333] underline underline-offset-2 transition hover:text-[#171717]"
-          >
-            GitHub
-          </a>
-          {" - made by "}
-          <a
-            href="https://x.com/rauchg"
-            target="_blank"
-            rel="noreferrer"
-            className="text-[#333333] underline underline-offset-2 transition hover:text-[#171717]"
-          >
-            @rauchg
-          </a>
-          .
-        </p>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

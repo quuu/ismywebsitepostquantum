@@ -5,6 +5,10 @@
 - Site: https://ismywebsitepostquantum.vercel.app (redirects from ismywebsitepostquantum.com, .dev, and .org)
 - Source (MIT): https://github.com/rauchg/ismywebsitepostquantum
 - Full scoring table: https://github.com/rauchg/ismywebsitepostquantum#scoring-algorithm-100-points
+- About: https://ismywebsitepostquantum.vercel.app/about
+- Contact: https://ismywebsitepostquantum.vercel.app/contact
+- Privacy: https://ismywebsitepostquantum.vercel.app/privacy
+- Sitemap: https://ismywebsitepostquantum.vercel.app/sitemap.xml
 
 ## Scoring summary (100 points)
 
@@ -44,3 +48,4 @@ Total Score = Traffic Encryption (0–60) + Certificates (0–40)
 ## API & caching
 - Interactive browser checks submit to `POST /api/check` (protected by Vercel BotID) and cache complete results in Vercel Runtime Cache for 5 minutes per domain.
 - Recently scanned domains can be read as JSON from Runtime Cache at `GET /api/check?domain=<domain>`.
+- Every page also serves Markdown when requested with `Accept: text/markdown` (including `/<domain>`, which returns the cached result for that domain). The homepage and content pages are also available at `/index.md`, `/about.md`, `/contact.md`, and `/privacy.md`.

@@ -113,12 +113,14 @@ Certificate lifetime is largely set by the CA and serves as a proxy for automate
 - **Vercel BotID (`botid`):** Fresh scan submissions (`POST /api/check`) are verified with `checkBotId()`, failing closed in production.
 - **SSRF protection:** The probe resolves DNS once, rejects private, loopback, link-local, NAT64 (`64:ff9b::/96`), documentation/test, and reserved IP ranges, and pins all outbound sockets to the validated IP.
 - **JSON view:** Recently scanned domains can be read directly via `GET /api/check?domain=vercel.com` from Runtime Cache.
+- **Markdown for agents:** Every page negotiates `Accept: text/markdown` ([acceptmarkdown.com](https://acceptmarkdown.com)) in [`src/proxy.ts`](./src/proxy.ts), including `/<domain>` (cached result) and Markdown 404s. Page copy lives in [`src/lib/site-content.ts`](./src/lib/site-content.ts) and renders to both HTML and Markdown.
 
 ## Local Development
 
 ```bash
 pnpm install
 pnpm dev
+pnpm test
 ```
 
 Open `http://localhost:3000`.

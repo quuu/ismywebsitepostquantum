@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Scanner } from "@/components/scanner";
-import { normalizeDomain } from "@/lib/tls-probe";
+import { parseCleanDomain } from "@/lib/domain-path";
 import { getCachedReport } from "@/lib/scan-cache";
 
 export const revalidate = 300;
@@ -13,19 +13,6 @@ export async function generateStaticParams() {
 
 interface DomainPageProps {
   params: Promise<{ domain: string }>;
-}
-
-const STATIC_ASSET_EXT_RE =
-  /\.(?:txt|ico|xml|png|jpe?g|gif|webp|svg|json|js|mjs|cjs|css|map|webmanifest|html?|php|env|woff2?|ttf|otf)$/i;
-
-function parseCleanDomain(rawParam: string): string | null {
-  const decoded = decodeURIComponent(rawParam || "").trim();
-  if (!decoded || !decoded.includes(".") || STATIC_ASSET_EXT_RE.test(decoded)) return null;
-  try {
-    return normalizeDomain(decoded);
-  } catch {
-    return null;
-  }
 }
 
 export async function generateMetadata({ params }: DomainPageProps): Promise<Metadata> {
